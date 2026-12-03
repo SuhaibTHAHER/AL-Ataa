@@ -144,11 +144,6 @@ body{font-family:var(--ff-ar);background:var(--bg);color:var(--ink);overflow-x:h
 .office-box{margin-top:2rem;padding:1.5rem;background:#F2F2EE;border-right:2px solid var(--gold)}
 .office-l{font-size:.72rem;color:var(--mid);margin-bottom:.65rem;font-family:var(--ff-ar);font-weight:600}
 .office-t{font-size:.9rem;line-height:2.2;font-family:var(--ff-ar)}
-.form-f{margin-bottom:1.1rem}
-.form-f label{display:block;font-size:.78rem;color:var(--mid);margin-bottom:.45rem;font-family:var(--ff-ar)}
-.form-f input,.form-f textarea{width:100%;padding:.875rem 1rem;border:1px solid var(--line);background:white;font-family:var(--ff-ar);font-size:.92rem;outline:none;resize:none;transition:border-color .2s;text-align:right;direction:rtl}
-.form-f input:focus,.form-f textarea:focus{border-color:var(--ink)}
-.form-ok{padding:1.25rem;background:var(--gold-pale);border:1px solid rgba(180,140,60,.3);font-size:.9rem;color:#7A5A10;font-family:var(--ff-ar)}
 
 /* ── FOOTER ── */
 footer{padding:2.5rem 6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
@@ -457,7 +452,6 @@ function UnitModal({ unit, onClose }) {
               <a href={`https://wa.me/972595373660?text=${encodeURIComponent(waMsg)}`} target="_blank" rel="noopener" className="btn-p" style={{flex:1,justifyContent:'center',textDecoration:'none'}}>
                 <WaIcon/> استفسر عبر واتساب
               </a>
-              <button className="btn-o" style={{flex:1}}>حجز موعد زيارة</button>
             </div>
           )}
         </div>
@@ -512,7 +506,6 @@ class ErrorBoundary extends React.Component {
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [selUnit,  setSelUnit]  = useState(null);
-  const [form, setForm]         = useState({name:'',email:'',msg:'',sent:false,loading:false,error:false});
   useEffect(()=>{
     const fn=()=>setScrolled(window.scrollY>60);
     window.addEventListener('scroll',fn);
@@ -675,36 +668,7 @@ function App() {
             </a>
           </div>
 
-          {/* 2 — Form */}
-          <form onSubmit={async e=>{
-            e.preventDefault();
-            setForm(p=>({...p,loading:true,error:false}));
-            try{
-              const r=await fetch('https://formspree.io/f/mqewjagb',{
-                method:'POST',
-                headers:{'Content-Type':'application/json','Accept':'application/json'},
-                body:JSON.stringify({name:form.name,email:form.email,message:form.msg})
-              });
-              if(r.ok) setForm(p=>({...p,sent:true,loading:false}));
-              else setForm(p=>({...p,loading:false,error:true}));
-            }catch{setForm(p=>({...p,loading:false,error:true}));}
-          }}>
-            {form.sent ? (
-              <div className="form-ok">✓ &nbsp; شكراً لتواصلك — سيتصل بك فريقنا قريباً.</div>
-            ) : (
-              <>
-                <div className="form-f"><label>الاسم الكامل</label><input type="text" required placeholder="اسمك الكامل" value={form.name} onChange={e=>setForm(p=>({...p,name:e.target.value}))}/></div>
-                <div className="form-f"><label>البريد الإلكتروني</label><input type="email" required placeholder="بريدك الإلكتروني" value={form.email} onChange={e=>setForm(p=>({...p,email:e.target.value}))}/></div>
-                <div className="form-f"><label>رسالتك</label><textarea rows={4} placeholder="أخبرنا عن متطلباتك…" value={form.msg} onChange={e=>setForm(p=>({...p,msg:e.target.value}))}/></div>
-                <button type="submit" className="btn-p" style={{width:'100%',justifyContent:'center'}} disabled={form.loading}>
-                  {form.loading ? '...جاري الإرسال' : 'إرسال الرسالة'}
-                </button>
-                {form.error && <div style={{marginTop:'.75rem',fontSize:'.85rem',color:'#c0392b',fontFamily:'var(--ff-ar)'}}>حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.</div>}
-              </>
-            )}
-          </form>
-
-          {/* 3 — Maps + Photo */}
+          {/* 2 — Maps + Photo */}
           <div className="media-row">
             <div style={{borderRadius:'4px',overflow:'hidden',height:'320px'}}>
               <LazyMap src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1049.2706196241875!2d35.236671349690674!3d32.22753090661303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sar!2s!4v1777133165290!5m2!1sar!2s"/>
@@ -738,6 +702,25 @@ function App() {
 ReactDOM.createRoot(document.getElementById('root')).render(<ErrorBoundary><App/></ErrorBoundary>);
 </script>
 <script>
+/* العودة للموقع تكون كأنها أول مرة: من أعلى الصفحة وبأحدث نسخة */
+(() => {
+  const AWAY_MS = 30 * 1000;
+  const clean = () => history.replaceState(null, '', location.pathname + location.search);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) clean();
+  window.scrollTo(0, 0);
+  const restart = () => {
+    if (!navigator.onLine) return;
+    clean();
+    location.reload();
+  };
+  let leftAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') leftAt = Date.now();
+    else if (leftAt && Date.now() - leftAt > AWAY_MS) restart();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) restart(); });
+})();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
