@@ -1,4 +1,4 @@
-const CACHE = 'alataa-v2';
+const CACHE = 'alataa-v3';
 const STATIC = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
   // Skip non-GET, extensions, and online-only resources
   if (e.request.method !== 'GET') return;
   if (!url.startsWith('http')) return;
-  if (url.includes('google.com/maps') || url.includes('open.er-api.com') || url.includes('frankfurter.app')) return;
+  if (url.includes('google.com/maps')) return;
 
   e.respondWith(
     caches.match(e.request).then(cached => {

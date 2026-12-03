@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عمارة العطاء | شقق فاخرة للبيع — نابلس</title>
-<meta name="description" content="عمارة العطاء — شقق فاخرة ومحلات تجارية للبيع في نابلس، رفيديا، شارع تونس. تبدأ الأسعار من 56,800 دينار نقداً. 5 شقق و3 محلات متاحة.">
+<meta name="description" content="عمارة العطاء — شقق فاخرة ومحلات تجارية للبيع في نابلس، رفيديا، شارع تونس. تبدأ أسعار الشقق من 284,000 شيكل نقداً. 5 شقق و3 محلات متاحة.">
 <meta property="og:title" content="عمارة العطاء | شقق فاخرة للبيع — نابلس">
-<meta property="og:description" content="شقق فاخرة ومحلات تجارية للبيع في نابلس. تصميم عصري، مساحات 142–166 م²، سعر 400 دينار/م².">
+<meta property="og:description" content="شقق فاخرة ومحلات تجارية للبيع في نابلس. تصميم عصري، مساحات 142–166 م²، سعر المتر من 1,800 شيكل.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="logo.webp">
 <link rel="icon" type="image/webp" href="logo.webp">
@@ -211,8 +211,6 @@ footer{padding:2.5rem 6rem;border-top:1px solid var(--line);display:flex;justify
 @keyframes fadeIn{to{opacity:1}}
 @keyframes slideUp{to{transform:translateY(0);opacity:1}}
 @keyframes scrollMove{from{right:-100%}to{right:100%}}
-@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
-.rates-skeleton{display:inline-block;width:220px;height:14px;border-radius:3px;background:linear-gradient(90deg,#e8e8e0 0%,#f5f5ef 50%,#e8e8e0 100%);background-size:400px 100%;animation:shimmer 1.4s linear infinite}
 
 /* ── RESPONSIVE ── */
 @media(max-width:960px){
@@ -242,16 +240,22 @@ footer{padding:2.5rem 6rem;border-top:1px solid var(--line);display:flex;justify
 const { useState, useEffect, useRef } = React;
 
 /* ─── HELPER ────────────────────────────────────────────────────────────────*/
-const fmtJD = n => `${n.toLocaleString('en-US')} دينار`;
+const fmtILS = n => `${n.toLocaleString('en-US')} شيكل`;
 
+/* التقسيط بنفس سعر الكاش: (السعر − الدفعة الأولى) ÷ القسط الشهري، والشهر الأخير قد يكون أقل */
+const installPlan = (a,down) => {
+  const rest = a.cashPrice - down;
+  const months = Math.ceil(rest / a.monthly);
+  return {down, rest, months, last: rest - (months - 1) * a.monthly};
+};
 /* ─── BUILDING DATA ─────────────────────────────────────────────────────────*/
 const APTS = {
   APT1:{
     id:'APT1',num:1,ar:'الشقة الأولى',
     level:'التسوية الأولى',
     netArea:147,totalArea:166,
-    cashPrice:66400,installPrice:73040,
-    ppm:400,ppmi:440,down:25000,monthly:500,
+    cashPrice:298800,
+    ppm:1800,downMin:80000,downMax:100000,monthly:2500,
     beds:4,baths:2,
     orientation:'مفتوحة على كل الاتجاهات باستثناء الشمال',
     special:'طابق طابقي — درج خاص — ترس كبير',
@@ -262,8 +266,8 @@ const APTS = {
     id:'APT2',num:2,ar:'الشقة الثانية',
     level:'الطابق الأول',
     netArea:146,totalArea:157,
-    cashPrice:62800,installPrice:69080,
-    ppm:400,ppmi:440,down:25000,monthly:500,
+    cashPrice:314000,
+    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
     beds:4,baths:3,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'مفتوحة على جميع الاتجاهات — إضاءة طبيعية وافرة',
@@ -274,8 +278,8 @@ const APTS = {
     id:'APT3',num:3,ar:'الشقة الثالثة',
     level:'الطابق الأول',
     netArea:132,totalArea:142,
-    cashPrice:56800,installPrice:62480,
-    ppm:400,ppmi:440,down:25000,monthly:500,
+    cashPrice:284000,
+    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
     beds:3,baths:2,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'مفتوحة على جميع الاتجاهات — مساحة عصرية مريحة',
@@ -286,8 +290,8 @@ const APTS = {
     id:'APT4',num:4,ar:'الشقة الرابعة',
     level:'الطابق الأول',
     netArea:119,totalArea:142,
-    cashPrice:56800,installPrice:62480,
-    ppm:400,ppmi:440,down:25000,monthly:500,
+    cashPrice:284000,
+    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
     beds:3,baths:2,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'طابق طابقي — درج خاص — مفتوحة على الاتجاهات الأربعة',
@@ -298,8 +302,8 @@ const APTS = {
     id:'APT5',num:5,ar:'الشقة الخامسة',
     level:'الطابق الثاني',
     netArea:146,totalArea:157,
-    cashPrice:62800,installPrice:69080,
-    ppm:400,ppmi:440,down:25000,monthly:500,
+    cashPrice:314000,
+    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
     beds:4,baths:3,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'طابق علوي — إطلالة بانورامية — مفتوحة على جميع الاتجاهات',
@@ -339,9 +343,9 @@ const BLDG_FLOORS = [
 
 const SHOPS = [
   ...Array.from({length:3},(_,i)=>({id:`م${i+1}`,num:i+1,available:false})),
-  {id:'م4',num:4,available:true,ar:'محل أ',area:23.48,cashPrice:46960,installPrice:null},
-  {id:'م5',num:5,available:true,ar:'محل ب',area:45.38,cashPrice:90760,installPrice:null},
-  {id:'م6',num:6,available:true,ar:'محل ج',area:47.25,cashPrice:94500,installPrice:null},
+  {id:'م4',num:4,available:true,ar:'محل أ',area:23.48,cashPrice:234800},
+  {id:'م5',num:5,available:true,ar:'محل ب',area:45.38,cashPrice:453800},
+  {id:'م6',num:6,available:true,ar:'محل ج',area:47.25,cashPrice:472500},
   ...Array.from({length:4},(_,i)=>({id:`م${i+7}`,num:i+7,available:false})),
 ];
 
@@ -389,7 +393,7 @@ function UnitModal({ unit, onClose }) {
   },[]);
 
   const waMsg = apt
-    ? `أهلاً، أرغب في الاستفسار عن ${apt.ar} (رقم ${apt.num}) في عمارة العطاء. المساحة الإجمالية: ${apt.totalArea}م²، السعر نقداً: ${fmtJD(apt.cashPrice)}`
+    ? `أهلاً، أرغب في الاستفسار عن ${apt.ar} (رقم ${apt.num}) في عمارة العطاء. المساحة الإجمالية: ${apt.totalArea}م²، السعر نقداً: ${fmtILS(apt.cashPrice)}`
     : `أهلاً، أرغب في الاستفسار عن ${unit.label} في عمارة العطاء.${shop&&shop.area?' المساحة: '+shop.area+' م²':''}`;
 
   return (
@@ -436,8 +440,8 @@ function UnitModal({ unit, onClose }) {
                 <div className="modal-stats" style={{marginBottom:'1.5rem'}}>
                   <div className="ms"><div className="ms-v">{shop.area}</div><div className="ms-l">المساحة م²</div></div>
                   <div className="ms"><div className="ms-v">أرضي</div><div className="ms-l">الطابق</div></div>
-                  <div className="ms"><div className="ms-v" style={{fontSize:'1.1rem'}}>{shop.cashPrice?fmtJD(shop.cashPrice):'للاستفسار'}</div><div className="ms-l">السعر نقداً (2000 دينار/م²)</div></div>
-                  <div className="ms" style={{cursor:'pointer'}} onClick={()=>window.open('https://wa.me/972595373660?text='+encodeURIComponent('أهلاً، أرغب في الاستفسار عن تقسيط '+unit.label+' في عمارة العطاء.'),'_blank')}><div className="ms-v" style={{fontSize:'.9rem',color:'var(--green)'}}>تواصل عبر واتساب</div><div className="ms-l">سعر التقسيط</div></div>
+                  <div className="ms"><div className="ms-v" style={{fontSize:'1.1rem'}}>{shop.cashPrice?fmtILS(shop.cashPrice):'للاستفسار'}</div><div className="ms-l">السعر نقداً (10,000 شيكل/م²)</div></div>
+                  <div className="ms"><div className="ms-v" style={{fontSize:'1.1rem'}}>كاش فقط</div><div className="ms-l">لا يوجد تقسيط</div></div>
                 </div>
               )}
               <p style={{fontSize:'.92rem',color:'var(--mid)',lineHeight:2.1,marginBottom:'1.5rem',fontFamily:'var(--ff-ar)'}}>
@@ -495,19 +499,27 @@ function UnitModal({ unit, onClose }) {
               <div className="price-grid">
                 <div className="price-box price-cash">
                   <div className="price-lbl">السعر نقداً</div>
-                  <div className="price-main">{fmtJD(apt.cashPrice)}</div>
-                  <div className="price-sub">{apt.ppm} دينار للمتر المربع</div>
+                  <div className="price-main">{fmtILS(apt.cashPrice)}</div>
+                  <div className="price-sub">{apt.ppm.toLocaleString('en-US')} شيكل للمتر المربع</div>
                 </div>
                 <div className="price-box price-install">
                   <div className="price-lbl">السعر بالتقسيط</div>
-                  <div className="price-main">{fmtJD(apt.installPrice)}</div>
-                  <div className="price-sub">{apt.ppmi} دينار للمتر المربع</div>
+                  <div className="price-main">{fmtILS(apt.cashPrice)}</div>
+                  <div className="price-sub">نفس سعر الكاش</div>
                 </div>
               </div>
               <div className="payment-plan">
                 <div className="payment-lbl">خطة التقسيط</div>
                 <div className="payment-text">
-                  دفعة أولى {apt.down.toLocaleString('en-US')} دينار أردني، ثم {apt.monthly} دينار أردني شهرياً حتى إكتمال الثمن المطلوب.
+                  {[apt.downMin,apt.downMax].map(d=>{
+                    const p = installPlan(apt,d);
+                    return (
+                      <div key={d} style={{marginBottom:'.6rem'}}>
+                        <strong>دفعة أولى {fmtILS(p.down)}:</strong> الباقي {fmtILS(p.rest)} على {p.months} شهراً، بقسط {fmtILS(apt.monthly)} شهرياً{p.last<apt.monthly && ` (القسط الأخير ${fmtILS(p.last)})`}.
+                      </div>
+                    );
+                  })}
+                  <div>يمكن اختيار أي دفعة أولى بين {fmtILS(apt.downMin)} و{fmtILS(apt.downMax)}.</div>
                 </div>
               </div>
             </>
@@ -557,7 +569,7 @@ function BuildingDiagram({ onUnit }) {
                   <div className="unit-name-sm">{u.data.ar}</div>
                   <div className="unit-area">{u.data.totalArea} م²</div>
                   <div className="unit-net">صافية: {u.data.netArea} م²</div>
-                  <div className="unit-price-sm">{fmtJD(u.data.cashPrice)}</div>
+                  <div className="unit-price-sm">{fmtILS(u.data.cashPrice)}</div>
                   <span className="unit-badge">متاح</span>
                 </div>
               ) : (
@@ -651,18 +663,6 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [selUnit,  setSelUnit]  = useState(null);
   const [form, setForm]         = useState({name:'',email:'',msg:'',sent:false,loading:false,error:false});
-  const [currency, setCurrency]   = useState('JOD');
-  const [rates, setRates]         = useState(null);
-  const [ratesStatus, setRatesStatus] = useState('loading'); // 'loading' | 'ok' | 'error'
-
-  useEffect(()=>{
-    setRatesStatus('loading');
-    fetch('https://open.er-api.com/v6/latest/JOD')
-      .then(r=>r.ok?r.json():Promise.reject())
-      .then(d=>{ setRates({USD:d.rates.USD, ILS:d.rates.ILS}); setRatesStatus('ok'); })
-      .catch(()=>setRatesStatus('error'));
-  },[]);
-
   useEffect(()=>{
     const fn=()=>setScrolled(window.scrollY>60);
     window.addEventListener('scroll',fn);
@@ -671,13 +671,6 @@ function App() {
 
   const availApts  = Object.values(APTS).length;
   const availShops = SHOPS.filter(s=>s.available).length;
-
-  const fmtPrice = (jod) => {
-    if(!jod) return '—';
-    const v = currency==='JOD'?jod : currency==='USD'?(rates?Math.round(jod*rates.USD):jod) : (rates?Math.round(jod*rates.ILS):jod);
-    const n = Math.round(v).toLocaleString('en-US');
-    return currency==='JOD'?`${n} دينار`:currency==='USD'?`$${n}`:`₪${n}`;
-  };
 
   return (
     <>
@@ -708,7 +701,7 @@ function App() {
           <div className="hero-en" style={{fontFamily:'var(--ff-d)',fontStyle:'italic'}}>Al-Ataa Building</div>
           <div className="hero-rule"/>
           <p className="hero-desc">
-            عمارة سكنية راقية بتصميم معماري عصري، تضم {availApts} شقق فاخرة و{availShops} محلات تجارية متاحة للبيع — تبدأ الأسعار من {fmtJD(56800)} نقداً.
+            عمارة سكنية راقية بتصميم معماري عصري، تضم {availApts} شقق فاخرة و{availShops} محلات تجارية متاحة للبيع — تبدأ أسعار الشقق من {fmtILS(Math.min(...Object.values(APTS).map(a=>a.cashPrice)))} نقداً.
           </p>
           <div className="hero-cta">
             <a href="#building" className="btn-p" style={{textDecoration:'none'}}>استكشف الوحدات</a>
@@ -738,7 +731,7 @@ function App() {
               تضم العمارة خمس شقق سكنية فاخرة متاحة للبيع، تتوزع على الطوابق السفلية، إلى جانب ثلاثة محلات تجارية في الطابق الأرضي بموقع استراتيجي على الشارع الرئيسي.
             </p>
             <div className="stats-row">
-              {[[availApts,'شقق متاحة'],[availShops,'محلات تجارية'],['400','دينار / م²']].map(([n,l])=>(
+              {[[availApts,'شقق متاحة'],[availShops,'محلات تجارية'],['1,800','شيكل / م² يبدأ من']].map(([n,l])=>(
                 <div key={l}>
                   <div className="stat-n">{n}</div>
                   <div className="stat-l">{l}</div>
@@ -751,7 +744,7 @@ function App() {
               {k:'design',  t:'تصميم عصري',    d:'واجهة حجرية راقية ومواد بناء فاخرة ومخططات داخلية مدروسة بعناية.'},
               {k:'location',t:'موقع متميز',    d:'موقع مركزي مع سهولة الوصول لكافة مرافق وخدمات المدينة.'},
               {k:'home',    t:'مساحات فسيحة',  d:'مساحات تتراوح بين 142–166 م²، مفتوحة على الاتجاهات الأربعة.'},
-              {k:'invest',  t:'استثمار مميز',  d:'سعر تنافسي 400 دينار/م² نقداً مع خطة تقسيط مرنة وميسرة.'},
+              {k:'invest',  t:'استثمار مميز',  d:'سعر المتر نقداً: 1,800 شيكل للتسوية و2,000 شيكل للشقق، مع خطة تقسيط للشقق.'},
             ].map(({k,t,d})=>(
               <div className="hl-card" key={k}>
                 <div className="hl-icon">{ICONS[k]}</div>
@@ -783,29 +776,11 @@ function App() {
         </div>
 
         {/* Price summary table */}
-        {/* Currency switcher */}
-        <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:'.75rem',marginTop:'2.5rem',padding:'1rem 1.25rem',background:'#F2F2EE',borderRight:'3px solid var(--gold)'}}>
-          <span style={{fontSize:'.82rem',color:'var(--mid)',fontFamily:'var(--ff-ar)',fontWeight:600}}>عرض الأسعار بـ:</span>
-          {[['JOD','دينار أردني','JD'],['USD','دولار أمريكي','$'],['ILS','شيكل إسرائيلي','₪']].map(([c,l,sym])=>(
-            <button key={c} onClick={()=>setCurrency(c)} style={{padding:'.4rem 1rem',border:'1px solid',borderColor:currency===c?'var(--ink)':'var(--line)',background:currency===c?'var(--ink)':'white',color:currency===c?'var(--bg)':'var(--mid)',fontFamily:'var(--ff-ar)',fontSize:'.82rem',cursor:'pointer',transition:'all .18s',borderRadius:'2px'}}>
-              {sym} {l}
-            </button>
-          ))}
-          {ratesStatus==='ok' && rates && (
-            <span style={{fontSize:'.72rem',color:'var(--mid)',fontFamily:'var(--ff-ar)',marginRight:'auto'}}>1 دينار = ${rates.USD?.toFixed(3)} | ₪{rates.ILS?.toFixed(2)} · محدّث يومياً</span>
-          )}
-          {ratesStatus==='loading' && (
-            <span className="rates-skeleton" style={{marginRight:'auto'}}/>
-          )}
-          {ratesStatus==='error' && (
-            <span style={{fontSize:'.72rem',color:'#c0392b',fontFamily:'var(--ff-ar)',marginRight:'auto'}}>تعذّر تحميل أسعار الصرف · الأسعار بالدينار فقط</span>
-          )}
-        </div>
         <div style={{overflowX:'auto'}}>
           <table className="price-tbl">
             <thead>
               <tr>
-                {['الوحدة','الطابق','المساحة الصافية','المساحة الإجمالية','السعر نقداً','سعر التقسيط'].map(h=>(
+                {['الوحدة','الطابق','المساحة الصافية','المساحة الإجمالية','السعر نقداً','خطة التقسيط'].map(h=>(
                   <th key={h}>{h}</th>
                 ))}
               </tr>
@@ -821,8 +796,8 @@ function App() {
                   <td style={{color:'var(--mid)',fontSize:'.82rem'}}>{a.level}</td>
                   <td>{a.netArea} م²</td>
                   <td>{a.totalArea} م²</td>
-                  <td style={{fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{fmtPrice(a.cashPrice)}</td>
-                  <td style={{color:'var(--mid)',fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{fmtPrice(a.installPrice)}</td>
+                  <td style={{fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{fmtILS(a.cashPrice)}</td>
+                  <td style={{color:'var(--mid)',fontSize:'.82rem'}}>دفعة أولى {a.downMin.toLocaleString('en-US')}–{a.downMax.toLocaleString('en-US')} شيكل + {a.monthly.toLocaleString('en-US')} شهرياً لمدة {installPlan(a,a.downMax).months}–{installPlan(a,a.downMin).months} شهراً</td>
                 </tr>
               ))}
               <tr><td colSpan={6} style={{background:'var(--ink)',color:'var(--bg)',fontFamily:'var(--ff-ar)',fontSize:'.78rem',fontWeight:500,padding:'.875rem 1rem'}}>الطابق التجاري — المحلات المتاحة</td></tr>
@@ -837,8 +812,8 @@ function App() {
                   <td style={{color:'var(--mid)',fontSize:'.82rem'}}>الطابق الأرضي</td>
                   <td>{s.area} م²</td>
                   <td>{s.area} م²</td>
-                  <td style={{fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{s.cashPrice?fmtPrice(s.cashPrice):'للاستفسار'}</td>
-                  <td style={{color:'var(--green)',fontSize:'.88rem',fontFamily:'var(--ff-ar)'}}>تواصل عبر واتساب</td>
+                  <td style={{fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{s.cashPrice?fmtILS(s.cashPrice):'للاستفسار'}</td>
+                  <td style={{color:'var(--mid)',fontSize:'.82rem',fontFamily:'var(--ff-ar)'}}>كاش فقط</td>
                 </tr>
               ))}
             </tbody>
