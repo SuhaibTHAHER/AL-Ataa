@@ -45,7 +45,6 @@ body{font-family:var(--ff-ar);background:var(--bg);color:var(--ink);overflow-x:h
 /* RTL: first col = right (text), second col = left (photo) */
 .hero-text-col{display:flex;flex-direction:column;justify-content:center;padding:0 6rem 0 3rem;z-index:2;position:relative}
 .hero-text-col::after{content:'';position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--line)}
-.hero-eyebrow{font-size:.8rem;letter-spacing:.04em;color:var(--mid);margin-bottom:1.75rem;opacity:0;animation:fadeUp .8s var(--ease) .3s forwards}
 .hero-ar{font-family:var(--ff-ar);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:700;line-height:1.2;margin-bottom:.5rem;opacity:0;animation:fadeUp .9s var(--ease) .5s forwards}
 .hero-en{font-family:var(--ff-d);font-size:clamp(1.3rem,2vw,2rem);font-weight:300;font-style:italic;color:var(--mid);margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s var(--ease) .7s forwards}
 .hero-rule{width:36px;height:1px;background:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp .7s var(--ease) .95s forwards}
@@ -87,52 +86,6 @@ body{font-family:var(--ff-ar);background:var(--bg);color:var(--ink);overflow-x:h
 .bld-sec{padding:7rem 6rem;background:var(--bg)}
 .bld-intro{font-size:.95rem;color:var(--mid);max-width:640px;line-height:2;margin-bottom:3rem}
 
-/* Cross-section diagram */
-.bld-diagram{border:1.5px solid var(--ink);overflow:hidden;width:100%}
-.bld-row{display:flex;border-bottom:1px solid var(--line);min-height:88px}
-.bld-row:last-child{border-bottom:none}
-
-/* Floor label — in RTL flex, first child = RIGHT side ✓ */
-.bld-lbl{width:96px;flex-shrink:0;background:var(--ink);color:var(--bg);padding:.875rem .875rem;display:flex;flex-direction:column;justify-content:center;gap:.2rem;border-left:1px solid rgba(248,248,246,.1)}
-.bld-lbl-main{font-size:.78rem;font-weight:600;line-height:1.2;font-family:var(--ff-ar)}
-.bld-lbl-sub{font-size:.65rem;opacity:.45;margin-top:.1rem;font-family:var(--ff-ar)}
-
-.bld-cells{flex:1;display:flex}
-
-/* Sold-out entire floor */
-.bld-row.row-soldout .bld-cells{background:repeating-linear-gradient(135deg,#F0F0EC 0,#F0F0EC 8px,#E9E9E5 8px,#E9E9E5 16px);align-items:center;justify-content:center}
-.sold-banner{display:flex;align-items:center;gap:.625rem;color:#A0A09A}
-.sold-banner span{font-size:.78rem;font-family:var(--ff-ar)}
-.sold-banner svg{opacity:.4}
-
-/* Unit cells */
-.unit-cell{flex:1;border-left:1px solid var(--line);padding:.875rem 1rem;display:flex;flex-direction:column;position:relative;overflow:hidden;min-width:0}
-.unit-cell:last-child{border-left:none}
-.unit-avail{background:#fff;border-top:3px solid var(--green);cursor:pointer;transition:background .18s,box-shadow .18s}
-.unit-avail:hover{background:#F6FCF8;box-shadow:inset 0 0 0 1.5px var(--green)}
-.unit-sold-cell{background:repeating-linear-gradient(135deg,#F0F0EC 0,#F0F0EC 6px,#E8E8E4 6px,#E8E8E4 12px);border-top:3px solid transparent;cursor:not-allowed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;opacity:.7}
-.unit-sold-txt{font-size:.72rem;font-family:var(--ff-ar);color:#9A9A92}
-.unit-name-sm{font-size:.82rem;font-weight:600;margin-bottom:.2rem;font-family:var(--ff-ar)}
-.unit-area{font-family:var(--ff-d);font-size:1.1rem;color:var(--mid);line-height:1.1}
-.unit-net{font-size:.68rem;color:var(--mid);opacity:.7;margin-top:.05rem;font-family:var(--ff-ar)}
-.unit-price-sm{font-family:var(--ff-d);font-size:1.05rem;margin-top:auto;padding-top:.5rem}
-.unit-badge{display:inline-block;font-size:.65rem;padding:.18rem .55rem;background:var(--green-bg);color:var(--green);margin-top:.35rem;border:1px solid rgba(45,106,79,.2);font-family:var(--ff-ar)}
-
-/* Shops row */
-.shops-row{flex:1;display:grid;grid-template-columns:repeat(10,1fr)}
-.shop-cell{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.625rem .2rem;position:relative}
-.shop-cell:first-child{border-left:none}
-.shop-avail{background:#fff;border-top:3px solid var(--green);cursor:pointer;transition:background .18s}
-.shop-avail:hover{background:#F6FCF8}
-.shop-sold{background:repeating-linear-gradient(135deg,#EFEFEB 0,#EFEFEB 5px,#E8E8E4 5px,#E8E8E4 10px);border-top:3px solid transparent;cursor:not-allowed}
-.shop-id{font-size:.65rem;color:var(--mid);font-weight:600;font-family:var(--ff-ar)}
-.shop-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
-
-/* Legend */
-.legend-bar{display:flex;gap:2rem;margin-top:1.5rem;padding:1.25rem 1.5rem;background:#F2F2EE;flex-wrap:wrap;align-items:center}
-.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--mid)}
-.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-
 /* Price table */
 .price-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:2.5rem}
 .price-tbl th{background:var(--ink);color:var(--bg);padding:.875rem 1rem;text-align:right;font-weight:500;font-size:.78rem;font-family:var(--ff-ar)}
@@ -142,8 +95,11 @@ body{font-family:var(--ff-ar);background:var(--bg);color:var(--ink);overflow-x:h
 .price-tbl tbody tr:nth-child(odd){background:#F8F8F6}
 
 /* ── MODAL ── */
-.overlay{position:fixed;inset:0;z-index:200;background:rgba(10,10,8,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;animation:fadeIn .25s ease forwards}
-.modal{background:var(--bg);max-width:760px;width:100%;max-height:92vh;overflow-y:auto;opacity:0;transform:translateY(24px);animation:slideUp .35s var(--ease) forwards;display:flex;flex-direction:column}
+.price-tbl td:first-child{white-space:nowrap}
+.open-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-inline-start:.5rem;vertical-align:middle;background:var(--green-bg);color:var(--green);border:1px solid rgba(45,106,79,.3);border-radius:4px;cursor:pointer;transition:background .15s,color .15s}
+.price-tbl tbody tr:hover .open-btn,.open-btn:focus-visible{background:var(--green);color:#fff}
+.overlay{cursor:pointer;position:fixed;inset:0;z-index:200;background:rgba(10,10,8,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;animation:fadeIn .25s ease forwards}
+.modal{cursor:auto;background:var(--bg);max-width:760px;width:100%;max-height:92vh;overflow-y:auto;opacity:0;transform:translateY(24px);animation:slideUp .35s var(--ease) forwards;display:flex;flex-direction:column}
 .modal-hdr{padding:1.75rem 2rem 1.5rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0}
 .modal-eyebrow{font-size:.75rem;color:var(--mid);margin-bottom:.3rem;font-family:var(--ff-ar)}
 .modal-title{font-family:var(--ff-ar);font-size:1.9rem;font-weight:700;line-height:1.2}
@@ -222,9 +178,6 @@ footer{padding:2.5rem 6rem;border-top:1px solid var(--line);display:flex;justify
   .media-row{grid-template-columns:1fr}
   .modal-stats{grid-template-columns:repeat(2,1fr)}
   .modal-actions{flex-direction:column}
-  .bld-lbl{width:72px;padding:.75rem .5rem}
-  .bld-lbl-sub{display:none}
-  .shops-row{grid-template-columns:repeat(5,1fr)}
   .nav{padding:1rem 1.5rem}
   .nav-links{display:none}
   footer{padding:2rem;flex-direction:column;gap:.75rem;text-align:center}
@@ -240,9 +193,10 @@ footer{padding:2.5rem 6rem;border-top:1px solid var(--line);display:flex;justify
 const { useState, useEffect, useRef } = React;
 
 /* ─── HELPER ────────────────────────────────────────────────────────────────*/
-const fmtILS = n => `${n.toLocaleString('en-US')} شيكل`;
+const fmtILS = n => `${n.toLocaleString('en-US')} شيكل`;
 
-/* التقسيط بنفس سعر الكاش: (السعر − الدفعة الأولى) ÷ القسط الشهري، والشهر الأخير قد يكون أقل */
+/* التقسيط بنفس سعر الكاش: قسط شهري ثابت لكل شقة، والمدة حسب الدفعة الأولى (لا تتجاوز 7 سنوات).
+   القسط الأخير هو الباقي وقد يكون أقل. */
 const installPlan = (a,down) => {
   const rest = a.cashPrice - down;
   const months = Math.ceil(rest / a.monthly);
@@ -255,7 +209,7 @@ const APTS = {
     level:'التسوية الأولى',
     netArea:147,totalArea:166,
     cashPrice:298800,
-    ppm:1800,downMin:80000,downMax:100000,monthly:2500,
+    ppm:1800,downMin:100000,downMax:120000,monthly:2400,
     beds:4,baths:2,
     orientation:'مفتوحة على كل الاتجاهات باستثناء الشمال',
     special:'طابق طابقي — درج خاص — ترس كبير',
@@ -267,7 +221,7 @@ const APTS = {
     level:'الطابق الأول',
     netArea:146,totalArea:157,
     cashPrice:314000,
-    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
+    ppm:2000,downMin:100000,downMax:120000,monthly:2600,
     beds:4,baths:3,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'مفتوحة على جميع الاتجاهات — إضاءة طبيعية وافرة',
@@ -279,7 +233,7 @@ const APTS = {
     level:'الطابق الأول',
     netArea:132,totalArea:142,
     cashPrice:284000,
-    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
+    ppm:2000,downMin:100000,downMax:120000,monthly:2200,
     beds:3,baths:2,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'مفتوحة على جميع الاتجاهات — مساحة عصرية مريحة',
@@ -291,7 +245,7 @@ const APTS = {
     level:'الطابق الأول',
     netArea:119,totalArea:142,
     cashPrice:284000,
-    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
+    ppm:2000,downMin:100000,downMax:120000,monthly:2200,
     beds:3,baths:2,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'طابق طابقي — درج خاص — مفتوحة على الاتجاهات الأربعة',
@@ -303,7 +257,7 @@ const APTS = {
     level:'الطابق الثاني',
     netArea:146,totalArea:157,
     cashPrice:314000,
-    ppm:2000,downMin:80000,downMax:100000,monthly:2500,
+    ppm:2000,downMin:100000,downMax:120000,monthly:2600,
     beds:4,baths:3,
     orientation:'مفتوحة على الاتجاهات الأربعة',
     special:'طابق علوي — إطلالة بانورامية — مفتوحة على جميع الاتجاهات',
@@ -311,35 +265,6 @@ const APTS = {
     image:'APP5.webp',
   },
 };
-
-/* 8 residential floors + tazwiyya + commercial */
-const BLDG_FLOORS = [
-  {id:'f8',main:'الطابق الثامن',  sub:'ط 8', soldOut:true},
-  {id:'f7',main:'الطابق السابع',  sub:'ط 7', soldOut:true},
-  {id:'f6',main:'الطابق السادس',  sub:'ط 6', soldOut:true},
-  {id:'f5',main:'الطابق الخامس',  sub:'ط 5', soldOut:true},
-  {id:'f4',main:'الطابق الرابع',  sub:'ط 4', soldOut:true},
-  {id:'f3',main:'الطابق الثالث',  sub:'ط 3', soldOut:true},
-  {
-    id:'f2',main:'الطابق الثاني',sub:'ط 2',soldOut:false,
-    units:[
-      {type:'apt',data:APTS.APT5},
-      {type:'sold'},{type:'sold'},
-    ]
-  },
-  {
-    id:'f1',main:'الطابق الأول',sub:'ط 1',soldOut:false,
-    units:[
-      {type:'apt',data:APTS.APT2},
-      {type:'apt',data:APTS.APT3},
-      {type:'apt',data:APTS.APT4},
-    ]
-  },
-  {
-    id:'tz',main:'التسوية',sub:'تسوية',soldOut:false,
-    units:[{type:'apt',data:APTS.APT1,full:true}]
-  },
-];
 
 const SHOPS = [
   ...Array.from({length:3},(_,i)=>({id:`م${i+1}`,num:i+1,available:false})),
@@ -350,11 +275,13 @@ const SHOPS = [
 ];
 
 /* ─── ICONS ──────────────────────────────────────────────────────────────────*/
-const LockIcon = ({size=14}) => (
-  <svg viewBox="0 0 14 18" width={size} fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
-    <rect x={1} y={8} width={12} height={10} rx={1.5}/>
-    <path d="M4 8V5.5a3 3 0 016 0V8"/>
-  </svg>
+/* إشارة النافذة المنبثقة: الضغط ينتقل إلى السطر فيفتح التفاصيل */
+const OpenBtn = ({name}) => (
+  <button type="button" className="open-btn" aria-label={`عرض تفاصيل ${name}`} title="عرض التفاصيل">
+    <svg viewBox="0 0 24 24" width={15} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>
+    </svg>
+  </button>
 );
 const WaIcon = () => (
   <svg viewBox="0 0 24 24" width={20} fill="currentColor">
@@ -500,7 +427,7 @@ function UnitModal({ unit, onClose }) {
                 <div className="price-box price-cash">
                   <div className="price-lbl">السعر نقداً</div>
                   <div className="price-main">{fmtILS(apt.cashPrice)}</div>
-                  <div className="price-sub">{apt.ppm.toLocaleString('en-US')} شيكل للمتر المربع</div>
+                  <div className="price-sub">{apt.ppm.toLocaleString('en-US')} شيكل للمتر × {apt.totalArea} م² (المساحة الإجمالية)</div>
                 </div>
                 <div className="price-box price-install">
                   <div className="price-lbl">السعر بالتقسيط</div>
@@ -515,11 +442,11 @@ function UnitModal({ unit, onClose }) {
                     const p = installPlan(apt,d);
                     return (
                       <div key={d} style={{marginBottom:'.6rem'}}>
-                        <strong>دفعة أولى {fmtILS(p.down)}:</strong> الباقي {fmtILS(p.rest)} على {p.months} شهراً، بقسط {fmtILS(apt.monthly)} شهرياً{p.last<apt.monthly && ` (القسط الأخير ${fmtILS(p.last)})`}.
+                        <strong>دفعة أولى {fmtILS(p.down)}:</strong> تدفع {fmtILS(apt.monthly)} شهرياً لمدة {p.months} شهراً. الباقي بعد الدفعة {fmtILS(p.rest)}{p.last<apt.monthly && `، والقسط الأخير ${fmtILS(p.last)}`}.
                       </div>
                     );
                   })}
-                  <div>يمكن اختيار أي دفعة أولى بين {fmtILS(apt.downMin)} و{fmtILS(apt.downMax)}.</div>
+                  <div>الدفعة الأولى بين {fmtILS(apt.downMin)} و{fmtILS(apt.downMax)}، ومدة التقسيط 7 سنوات كحد أقصى.</div>
                 </div>
               </div>
             </>
@@ -537,83 +464,6 @@ function UnitModal({ unit, onClose }) {
       </div>
     </div>
     </>
-  );
-}
-
-/* ─── BUILDING DIAGRAM ───────────────────────────────────────────────────────*/
-function BuildingDiagram({ onUnit }) {
-  return (
-    <div className="bld-diagram">
-      {BLDG_FLOORS.map(floor => (
-        <div key={floor.id} className={`bld-row${floor.soldOut?' row-soldout':''}`}>
-          <div className="bld-lbl">
-            <span className="bld-lbl-main">{floor.main}</span>
-            <span className="bld-lbl-sub">{floor.sub}</span>
-          </div>
-          <div className="bld-cells">
-            {floor.soldOut ? (
-              <div className="sold-banner">
-                <LockIcon size={15}/>
-                <span>مباع بالكامل — جميع الوحدات مباعة</span>
-              </div>
-            ) : floor.units.map((u,i) => {
-              const isApt = u.type==='apt';
-              return isApt ? (
-                <div
-                  key={u.data.id}
-                  className={`unit-cell unit-avail${u.full?' unit-full':''}`}
-                  onClick={()=>onUnit(u)}
-                  role="button" tabIndex={0}
-                  onKeyDown={e=>e.key==='Enter'&&onUnit(u)}
-                >
-                  <div className="unit-name-sm">{u.data.ar}</div>
-                  <div className="unit-area">{u.data.totalArea} م²</div>
-                  <div className="unit-net">صافية: {u.data.netArea} م²</div>
-                  <div className="unit-price-sm">{fmtILS(u.data.cashPrice)}</div>
-                  <span className="unit-badge">متاح</span>
-                </div>
-              ) : (
-                <div key={i} className="unit-cell unit-sold-cell">
-                  <LockIcon size={13}/>
-                  <div className="unit-sold-txt">مباع</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-
-      {/* Commercial shops */}
-      <div className="bld-row">
-        <div className="bld-lbl">
-          <span className="bld-lbl-main">الطابق التجاري</span>
-          <span className="bld-lbl-sub">أرضي</span>
-        </div>
-        <div className="bld-cells" style={{display:'block'}}>
-          <div className="shops-row">
-            {SHOPS.map(shop => (
-              <div
-                key={shop.id}
-                className={`shop-cell ${shop.available?'shop-avail':'shop-sold'}`}
-                onClick={()=>shop.available&&onUnit({type:'shop',label:shop.ar||`محل رقم ${shop.num}`,data:shop})}
-                role={shop.available?'button':undefined}
-                tabIndex={shop.available?0:undefined}
-                title={shop.available?`${shop.id} — متاح`:`${shop.id} — مباع`}
-              >
-                <span className="shop-id">{shop.id}</span>
-                {shop.available
-                  ? <div className="shop-dot"/>
-                  : <span style={{opacity:.28}}><LockIcon size={10}/></span>
-                }
-              </div>
-            ))}
-          </div>
-          <div style={{padding:'.4rem .875rem',fontSize:'.72rem',color:'var(--mid)',borderTop:'1px solid var(--line)',background:'#F4F4F0',fontFamily:'var(--ff-ar)'}}>
-            10 محلات تجارية — 3 متاحة (محل 4، 5، 6) · 7 مباعة
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -692,7 +542,6 @@ function App() {
       <section className="hero" id="hero" data-screen-label="01 الرئيسية">
         {/* In RTL grid: first child → right, second child → left */}
         <div className="hero-text-col">
-          <div className="hero-eyebrow">شقق فاخرة · {availApts + availShops} وحدة متاحة · 8 طوابق</div>
           <div style={{display:'flex',alignItems:'center',gap:'.5rem',marginBottom:'1rem',opacity:0,animation:'fadeUp .8s var(--ease) .2s forwards'}}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" width={14} style={{color:'var(--gold)',flexShrink:0}}><path d="M12 22s-8-7.5-8-12a8 8 0 0116 0c0 4.5-8 12-8 12z"/><circle cx={12} cy={10} r={3}/></svg>
             <span style={{fontSize:'.82rem',color:'var(--mid)',fontFamily:'var(--ff-ar)'}}>نابلس، رفيديا، شارع تونس — قرب حياة نابلس</span>
@@ -757,23 +606,13 @@ function App() {
       </section>
 
       {/* ── BUILDING EXPLORER ── */}
-      <section className="bld-sec" id="building" data-screen-label="03 المخطط التفاعلي">
-        <div className="sec-label">المخطط التفاعلي</div>
-        <h2 className="sec-title">استكشف عمارة العطاء</h2>
+      <section className="bld-sec" id="building" data-screen-label="03 الوحدات والأسعار">
+        <div className="sec-label">الأسعار</div>
+        <h2 className="sec-title">الوحدات المتاحة والأسعار</h2>
         <div className="sec-rule"/>
         <p className="bld-intro">
-          اضغط على أي <span style={{color:'var(--green)',fontWeight:700}}>وحدة متاحة</span> لعرض المخطط الهندسي والمواصفات والأسعار. الوحدات المباعة موقوفة ولا يمكن فتحها.
+          اضغط على أي <span style={{color:'var(--green)',fontWeight:700}}>وحدة في الجدول</span> لعرض المخطط الهندسي والمواصفات والأسعار.
         </p>
-
-        <BuildingDiagram onUnit={setSelUnit}/>
-
-        <div className="legend-bar">
-          <div className="legend-item"><div className="legend-dot" style={{background:'var(--green)'}}/> متاح — اضغط لعرض التفاصيل</div>
-          <div className="legend-item"><div className="legend-dot" style={{background:'#ABABA3',border:'1px solid #ccc'}}/> مباع — الوحدة غير متاحة</div>
-          <div style={{marginRight:'auto',fontFamily:'var(--ff-d)',fontSize:'.9rem',color:'var(--ink)'}}>
-            {availApts} شقق + {availShops} محلات متاحة الآن
-          </div>
-        </div>
 
         {/* Price summary table */}
         <div style={{overflowX:'auto'}}>
@@ -792,12 +631,12 @@ function App() {
                   onMouseEnter={e=>e.currentTarget.style.background='#F0FDF4'}
                   onMouseLeave={e=>e.currentTarget.style.background=i%2===0?'#F8F8F6':'white'}
                 >
-                  <td><strong>{a.ar}</strong></td>
+                  <td><strong>{a.ar}</strong><OpenBtn name={a.ar}/></td>
                   <td style={{color:'var(--mid)',fontSize:'.82rem'}}>{a.level}</td>
                   <td>{a.netArea} م²</td>
                   <td>{a.totalArea} م²</td>
                   <td style={{fontFamily:'var(--ff-d)',fontSize:'1.05rem'}}>{fmtILS(a.cashPrice)}</td>
-                  <td style={{color:'var(--mid)',fontSize:'.82rem'}}>دفعة أولى {a.downMin.toLocaleString('en-US')}–{a.downMax.toLocaleString('en-US')} شيكل + {a.monthly.toLocaleString('en-US')} شهرياً لمدة {installPlan(a,a.downMax).months}–{installPlan(a,a.downMin).months} شهراً</td>
+                  <td style={{color:'var(--mid)',fontSize:'.82rem'}}>دفعة أولى {a.downMin.toLocaleString('en-US')}–{a.downMax.toLocaleString('en-US')} شيكل، ثم <strong>{fmtILS(a.monthly)} شهرياً</strong> لمدة {installPlan(a,a.downMax).months}–{installPlan(a,a.downMin).months} شهراً</td>
                 </tr>
               ))}
               <tr><td colSpan={6} style={{background:'var(--ink)',color:'var(--bg)',fontFamily:'var(--ff-ar)',fontSize:'.78rem',fontWeight:500,padding:'.875rem 1rem'}}>الطابق التجاري — المحلات المتاحة</td></tr>
@@ -808,7 +647,7 @@ function App() {
                   onMouseLeave={e=>e.currentTarget.style.background=i%2===0?'#F8F8F6':'white'}
                   style={{cursor:'pointer'}}
                 >
-                  <td><strong>{s.ar}</strong></td>
+                  <td><strong>{s.ar}</strong><OpenBtn name={s.ar}/></td>
                   <td style={{color:'var(--mid)',fontSize:'.82rem'}}>الطابق الأرضي</td>
                   <td>{s.area} م²</td>
                   <td>{s.area} م²</td>
